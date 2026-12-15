@@ -4,7 +4,7 @@ import {
   NodeRoutesApi,
   NetworkRoutesApi,
   ChainRoutesApi,
-} from '@nemtus/symbol-sdk-openapi-generator-typescript-axios';
+} from '@nemtus/symbol-rest-api-client-axios';
 import {
   NodeCheck,
   setNodeCheck,
