@@ -2,7 +2,7 @@ import {
   Configuration,
   ChainRoutesApi,
   NetworkRoutesApi,
-} from '@nemtus/symbol-sdk-openapi-generator-typescript-axios';
+} from '@nemtus/symbol-rest-api-client-axios';
 import { logger } from '../firebase/logger';
 import { getNetworkInfo } from '../../v1/model/configs/symbol/network';
 import { queryValidNodes } from '../../v1/model/configs/symbol/nodes';
