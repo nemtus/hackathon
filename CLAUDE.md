@@ -72,6 +72,7 @@ npm run preview     # ビルド結果のプレビュー
 
 - `.github/workflows/cd-firebase-testnet.yml` — main への push / 手動実行で testnet（`nemtus-hackathon-test`）へデプロイ
 - `.github/workflows/cd-firebase-mainnet.yml` — 手動実行（`workflow_dispatch`）で mainnet（`nemtus-hackathon`）へデプロイ
+- どちらも `concurrency` で環境ごとに 1 件ずつ実行する。実行中のデプロイは止めず、待機は最新の 1 件だけ残る（古い待機分は GitHub が自動でキャンセルする）
 - **認証は OIDC + Workload Identity Federation（キーレス）**。`google-github-actions/auth` で GCP のデプロイ用サービスアカウントを impersonation し、firebase CLI は ADC（`GOOGLE_APPLICATION_CREDENTIALS`）経由でデプロイする。長期 `FIREBASE_TOKEN` は使わない
 - GitHub Environment（`testnet` / `mainnet`）の Variables に `WIF_PROVIDER` / `DEPLOY_SERVICE_ACCOUNT` / `GCP_PROJECT_ID` を設定する。GCP 側の WIF プール・SA 設定手順は移行計画を参照
 - ワークフローの permissions に `id-token: write` が必須（OIDC トークン取得のため）
