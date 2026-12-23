@@ -26,7 +26,10 @@ import {
   getNetworkType,
 } from '../network';
 import { AdminUserYearTeam } from '../../../v1/model/admin/users/years/teams';
-import { getPublicUserYearTeam } from '../../../v1/model/public/users/years/teams';
+import {
+  getPublicUserYearTeam,
+  PublicUserYearTeam,
+} from '../../../v1/model/public/users/years/teams';
 
 export const createAggregateCompleteTransactionToCreateAndSetUpNewTeam = async (
   feeBillingAccountPrivateKey: string,
@@ -163,7 +166,10 @@ export const createAggregateCompleteTransactionToCreateAndSetUpNewTeam = async (
     networkType,
   ).toAggregate(teamAccount.publicAccount);
 
-  const copiedPublicUserYearTeam = Object.assign({}, publicUserYearTeam) as any;
+  const copiedPublicUserYearTeam: Partial<PublicUserYearTeam> = Object.assign(
+    {},
+    publicUserYearTeam,
+  );
   delete copiedPublicUserYearTeam.users;
   delete copiedPublicUserYearTeam.addressForPrizeReceipt;
   const message4Json = { team: copiedPublicUserYearTeam };

@@ -1,4 +1,9 @@
+import { createRequire } from 'node:module';
 import rootPath from '../../root';
+
+// Cloud Functions の export は同期的に確定させる必要があるため、
+// 動的 import() ではなく同期ロードできる createRequire を使う
+const requireModule = createRequire(__filename);
 
 const isDeployingOrExecuting = (paths: string[]) => {
   const functionName = process.env.FUNCTION_NAME ?? process.env.K_SERVICE ?? '';
@@ -13,7 +18,7 @@ const exportFunctionsModule = (paths: string[], _exports: any) => {
     const moduleName = paths.slice(-1)[0];
     const modulePath = [rootPath, paths.join('/')].join('/');
     _exports[moduleName] = {
-      ...require(modulePath),
+      ...requireModule(modulePath),
     };
   }
 };

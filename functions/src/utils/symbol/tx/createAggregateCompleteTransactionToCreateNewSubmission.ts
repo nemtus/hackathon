@@ -23,7 +23,10 @@ import {
 } from '../network';
 import { AdminUserYearTeam } from '../../../v1/model/admin/users/years/teams';
 import { AdminUserYearSubmission } from '../../../v1/model/admin/users/years/submissions';
-import { getPublicUserYearSubmission } from '../../../v1/model/public/users/years/submissions';
+import {
+  getPublicUserYearSubmission,
+  PublicUserYearSubmission,
+} from '../../../v1/model/public/users/years/submissions';
 
 export const createAggregateCompleteTransactionToCreateNewSubmission = async (
   feeBillingAccountPrivateKey: string,
@@ -148,7 +151,10 @@ export const createAggregateCompleteTransactionToCreateNewSubmission = async (
   if (!publicUserYearSubmission) {
     throw Error('publicUserYearSubmission is undefined');
   }
-  const message3Json = Object.assign({}, publicUserYearSubmission) as any;
+  const message3Json: Partial<PublicUserYearSubmission> = Object.assign(
+    {},
+    publicUserYearSubmission,
+  );
   if (!publicUserYearSubmission.storeRepositoryUrlOnChain) {
     delete message3Json.repositoryUrl;
   }
