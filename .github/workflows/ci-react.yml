@@ -35,6 +35,7 @@ jobs:
         run: echo $REACT_ENV | base64 --decode --ignore-garbage > .env
 
       - run: npm ci
+      - run: npm run lint
       - run: npm run build
 
       - name: Clear env file

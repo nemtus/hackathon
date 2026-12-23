@@ -64,9 +64,9 @@ npm run preview     # ビルド結果のプレビュー
 
 ## CI
 
-- `.github/workflows/ci-react.yml` — PR ごとに `npm audit` → `npm ci` → `npm run build`
+- `.github/workflows/ci-react.yml` — PR ごとに `npm audit` → `npm ci` → `npm run lint` → `npm run build`
 - `.github/workflows/ci-functions.yml` — 同上を `functions/` で実行
-- いずれも Node 24 環境。コミット前に `npm run typecheck` / `npm run build` が通ることを確認する
+- いずれも Node 24 環境。コミット前に `npm run lint` / `npm run typecheck` / `npm run build` が通ることを確認する
 
 ## CD（デプロイ）
 
