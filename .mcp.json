@@ -1,35 +1,21 @@
 {
   "mcpServers": {
-    "serena": {
-      "type": "stdio",
-      "command": "uvx",
-      "args": [
-        "--from",
-        "git+https://github.com/oraios/serena",
-        "serena",
-        "start-mcp-server",
-        "--context",
-        "ide-assistant",
-        "--project-from-cwd"
-      ],
-      "env": {}
-    },
     "context7": {
       "type": "stdio",
       "command": "npx",
-      "args": ["--yes", "@upstash/context7-mcp@latest"],
+      "args": ["--yes", "@upstash/context7-mcp@4.9.13"],
       "env": {}
     },
     "playwright": {
       "type": "stdio",
       "command": "npx",
-      "args": ["@playwright/mcp@latest"],
+      "args": ["@playwright/mcp@0.0.87"],
       "env": {}
     },
     "chrome-devtools": {
       "type": "stdio",
       "command": "npx",
-      "args": ["chrome-devtools-mcp@latest"],
+      "args": ["chrome-devtools-mcp@1.16.0"],
       "env": {}
     }
   }
